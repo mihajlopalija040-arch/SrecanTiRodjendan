@@ -157,13 +157,27 @@
     to { transform: scale(1); opacity: 1; }
   }
  
-  /* --- Sredina igre: poklon levo + slova --- */
+  /* --- Sredina igre: poklon levo + slova + poklon desno --- */
   #stage {
     display: flex;
     align-items: center;
-    justify-content: center;
-    gap: 18px;
+    justify-content: space-between;
+    gap: 10px;
+    width: 100%;
+    max-width: 520px;
+    margin: 0 auto;
     flex-wrap: wrap;
+  }
+  #giftLeftSlot {
+    order: 1;
+    margin-left: -8px;
+  }
+  #wordDisplay {
+    order: 2;
+  }
+  #giftRightSlot {
+    order: 3;
+    margin-right: -4px;
   }
  
   #wordDisplay {
@@ -202,6 +216,7 @@
   /* --- Pokloni --- */
   .gift-slot {
     display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
     animation: pop 0.5s ease;
@@ -214,10 +229,22 @@
     animation: giftFloat 2.2s ease-in-out infinite;
     transition: transform 0.15s ease;
   }
+  .gift-img.big {
+    width: 172px;
+    max-width: 42vw;
+  }
   .gift-img:active { transform: scale(0.93); }
   @keyframes giftFloat {
     0%, 100% { transform: translateY(0px) rotate(-2deg); }
     50% { transform: translateY(-8px) rotate(2deg); }
+  }
+  .gift-caption {
+    margin-top: 8px;
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.5rem;
+    color: #cfe0ff;
+    text-shadow: 0 0 14px rgba(120, 170, 255, 0.6);
+    white-space: nowrap;
   }
   #giftBelow {
     margin-top: 28px;
@@ -283,16 +310,22 @@
  
   <div id="stage">
     <div class="gift-slot hidden" id="giftLeftSlot">
-      <img src="poklon.png" alt="Poklon" id="giftLeftImg" class="gift-img">
+      <img src="poklon.png" alt="Poklon" id="giftLeftImg" class="gift-img big">
+      <div class="gift-caption">Otvori me</div>
     </div>
     <div id="wordDisplay">
       <div class="word-line" id="line1"></div>
       <div class="word-line" id="line2"></div>
     </div>
+    <div class="gift-slot hidden" id="giftRightSlot">
+      <img src="poklon.png" alt="Poklon" id="giftRightImg" class="gift-img">
+      <div class="gift-caption">Evo još jedan</div>
+    </div>
   </div>
  
   <div class="gift-slot hidden" id="giftBelow">
     <img src="poklon.png" alt="Poklon" id="giftBelowImg" class="gift-img">
+    <div class="gift-caption">Poslednji, obećavam</div>
   </div>
  
   <div id="videoWrap" class="hidden">
@@ -378,6 +411,8 @@
  
   const giftLeftSlot = document.getElementById('giftLeftSlot');
   const giftLeftImg = document.getElementById('giftLeftImg');
+  const giftRightSlot = document.getElementById('giftRightSlot');
+  const giftRightImg = document.getElementById('giftRightImg');
   const giftBelow = document.getElementById('giftBelow');
   const giftBelowImg = document.getElementById('giftBelowImg');
   const videoWrap = document.getElementById('videoWrap');
@@ -437,12 +472,12 @@
     videoWrap.classList.add('hidden');
     videoPlayer.removeAttribute('src');
     videoPlayer.load();
-    giftLeftImg.onclick = onGift2Click;
-    giftLeftSlot.classList.remove('hidden');
+    giftRightImg.onclick = onGift2Click;
+    giftRightSlot.classList.remove('hidden');
   }
  
   function onGift2Click() {
-    giftLeftSlot.classList.add('hidden');
+    giftRightSlot.classList.add('hidden');
     playVideo('video2.mp4', onVideo2End);
   }
  
@@ -480,3 +515,4 @@
  
 </body>
 </html>
+ 
