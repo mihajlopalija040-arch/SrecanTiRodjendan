@@ -10,12 +10,29 @@
   * { box-sizing: border-box; }
   html, body {
     margin: 0; padding: 0; min-height: 100%;
-    background: radial-gradient(circle at 50% 20%, #2b1b3d 0%, #120c1e 60%, #08060d 100%);
+    background: radial-gradient(circle at 50% 15%, #2b2350 0%, #1a1338 45%, #0a0818 100%);
     color: #f4e9ff;
     font-family: 'Poppins', sans-serif;
     overflow-x: hidden;
   }
+ 
+  /* --- Ambijentalne plave/roze varnice u pozadini --- */
+  .sparkle {
+    position: fixed;
+    border-radius: 50%;
+    pointer-events: none;
+    filter: blur(0.5px);
+    animation: twinkle 3.5s ease-in-out infinite;
+    z-index: 0;
+  }
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.15; transform: scale(0.8); }
+    50% { opacity: 0.9; transform: scale(1.15); }
+  }
+ 
   .screen {
+    position: relative;
+    z-index: 1;
     min-height: 100vh;
     display: flex;
     flex-direction: column;
@@ -25,7 +42,79 @@
     text-align: center;
   }
   .hidden { display: none !important; }
-
+ 
+  h1, .title-font {
+    font-family: 'Dancing Script', cursive;
+  }
+ 
+  /* --- Ekran za unos imena --- */
+  #nameScreen .card {
+    background: linear-gradient(160deg, rgba(60, 70, 140, 0.28), rgba(30, 20, 60, 0.35));
+    border: 1px solid rgba(120, 170, 255, 0.35);
+    border-radius: 24px;
+    padding: 40px 30px;
+    box-shadow: 0 0 40px rgba(90, 140, 255, 0.25), inset 0 0 30px rgba(120, 170, 255, 0.06);
+    backdrop-filter: blur(6px);
+    max-width: 90vw;
+    width: 380px;
+  }
+  #nameScreen .greet {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2.4rem;
+    color: #cfe0ff;
+    margin: 0 0 6px 0;
+    text-shadow: 0 0 18px rgba(120, 170, 255, 0.6);
+  }
+  #nameScreen .label {
+    font-size: 0.95rem;
+    color: #d9c9ff;
+    margin-bottom: 22px;
+    opacity: 0.9;
+  }
+  #nameInput {
+    width: 100%;
+    padding: 14px 16px;
+    font-size: 1.1rem;
+    font-family: 'Poppins', sans-serif;
+    text-align: center;
+    border-radius: 14px;
+    border: 1.5px solid rgba(140, 180, 255, 0.45);
+    background: rgba(10, 8, 24, 0.55);
+    color: #ffffff;
+    outline: none;
+    transition: box-shadow 0.3s ease, border-color 0.3s ease;
+  }
+  #nameInput::placeholder { color: rgba(230, 225, 255, 0.4); }
+  #nameInput:focus {
+    border-color: #7db2ff;
+    box-shadow: 0 0 0 4px rgba(90, 150, 255, 0.25), 0 0 22px rgba(90, 150, 255, 0.4);
+  }
+  #nameSubmit {
+    margin-top: 18px;
+    padding: 13px 30px;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    font-size: 1rem;
+    letter-spacing: 0.3px;
+    color: #0a0818;
+    background: linear-gradient(135deg, #9fc4ff, #6f9dff, #ffd1ec);
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    box-shadow: 0 6px 22px rgba(90, 150, 255, 0.45);
+    transition: transform 0.15s ease, box-shadow 0.2s ease;
+  }
+  #nameSubmit:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(90, 150, 255, 0.6); }
+  #nameSubmit:active { transform: translateY(0px) scale(0.97); }
+  #nameError {
+    margin-top: 16px;
+    font-size: 0.9rem;
+    color: #ffb3d1;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+  #nameError.show { opacity: 1; }
+ 
   /* --- Start dugme (torta) --- */
   #cakeBtn {
     background: none; border: none; padding: 0; cursor: pointer;
@@ -33,7 +122,7 @@
   }
   #cakeBtn img {
     width: 220px; max-width: 60vw;
-    filter: drop-shadow(0 0 25px rgba(255, 170, 200, 0.5));
+    filter: drop-shadow(0 0 25px rgba(130, 170, 255, 0.45)) drop-shadow(0 0 14px rgba(255, 170, 200, 0.35));
     transition: transform 0.2s ease;
   }
   #cakeBtn:active img { transform: scale(0.95); }
@@ -46,11 +135,12 @@
     font-family: 'Dancing Script', cursive;
     font-size: 2rem;
     margin-top: 14px;
-    color: #ffd6ec;
+    color: #cfe0ff;
+    text-shadow: 0 0 14px rgba(120, 170, 255, 0.5);
     transition: opacity 0.5s ease;
   }
   #startText.fadeOut { opacity: 0; }
-
+ 
   /* --- Instrukcija --- */
   #instruction {
     font-family: 'Dancing Script', cursive;
@@ -61,13 +151,21 @@
     transition: opacity 0.6s ease;
   }
   #instruction.show { opacity: 1; }
-
+ 
   @keyframes pop {
     from { transform: scale(0.6); opacity: 0; }
     to { transform: scale(1); opacity: 1; }
   }
-
-  /* --- Ispisana reč --- */
+ 
+  /* --- Sredina igre: poklon levo + slova --- */
+  #stage {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    flex-wrap: wrap;
+  }
+ 
   #wordDisplay {
     margin-top: 10px;
     display: flex;
@@ -92,7 +190,7 @@
   .word-line img.active {
     height: 70px;
     cursor: pointer;
-    filter: drop-shadow(0 0 16px rgba(255,255,255,0.4));
+    filter: drop-shadow(0 0 16px rgba(140, 180, 255, 0.55));
     animation: pop 0.4s ease, pulse 1.4s ease-in-out infinite;
   }
   @keyframes pulse {
@@ -100,7 +198,47 @@
     50% { transform: scale(1.08); }
   }
   .word-line img.active:active { transform: scale(0.92); }
-
+ 
+  /* --- Pokloni --- */
+  .gift-slot {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: pop 0.5s ease;
+  }
+  .gift-img {
+    width: 130px;
+    max-width: 34vw;
+    cursor: pointer;
+    filter: drop-shadow(0 0 20px rgba(120, 170, 255, 0.55));
+    animation: giftFloat 2.2s ease-in-out infinite;
+    transition: transform 0.15s ease;
+  }
+  .gift-img:active { transform: scale(0.93); }
+  @keyframes giftFloat {
+    0%, 100% { transform: translateY(0px) rotate(-2deg); }
+    50% { transform: translateY(-8px) rotate(2deg); }
+  }
+  #giftBelow {
+    margin-top: 28px;
+  }
+ 
+  /* --- Video --- */
+  #videoWrap {
+    margin-top: 10px;
+    display: flex;
+    justify-content: center;
+  }
+  #videoPlayer {
+    width: 100%;
+    max-width: 360px;
+    max-height: 78vh;
+    border-radius: 20px;
+    border: 2px solid rgba(140, 180, 255, 0.45);
+    box-shadow: 0 0 35px rgba(90, 140, 255, 0.4);
+    background: #000;
+  }
+ 
   /* --- Finalna poruka --- */
   #finalMessage {
     font-family: 'Dancing Script', cursive;
@@ -109,35 +247,107 @@
     margin-top: 40px;
     opacity: 0;
     transition: opacity 1.2s ease;
-    text-shadow: 0 0 20px rgba(255, 180, 220, 0.6);
+    text-shadow: 0 0 24px rgba(120, 170, 255, 0.55), 0 0 20px rgba(255, 180, 220, 0.5);
   }
   #finalMessage.show { opacity: 1; }
 </style>
 </head>
 <body>
-
-<div class="screen">
-
-  <!-- POČETNI EKRAN -->
+ 
+<!-- Ambijentalne varnice -->
+<div id="sparkles"></div>
+ 
+<!-- EKRAN 1: UNOS IMENA -->
+<div class="screen" id="nameScreen">
+  <div class="card">
+    <p class="greet">Zdravo 💙</p>
+    <p class="label">Upiši svoje ime da nastaviš</p>
+    <input type="text" id="nameInput" placeholder="Ime..." autocomplete="off">
+    <br>
+    <button id="nameSubmit">Dalje</button>
+    <div id="nameError">Pokušaj ponovo 💙</div>
+  </div>
+</div>
+ 
+<!-- EKRAN 2: TORTA -->
+<div class="screen hidden" id="cakeScreen">
   <button id="cakeBtn">
     <img src="cake.jpg" alt="Torta">
   </button>
   <div id="startText">Pritisni me</div>
-
-  <!-- IGRA SA SLOVIMA -->
-  <div id="instruction">Pritisni slovo</div>
-
-  <div id="wordDisplay">
-    <div class="word-line" id="line1"></div>
-    <div class="word-line" id="line2"></div>
-  </div>
-
-  <!-- FINALNA PORUKA -->
-  <div id="finalMessage">Pogledaj sanduče 🎁</div>
-
 </div>
-
+ 
+<!-- EKRAN 3: IGRA SA SLOVIMA + POKLONI + VIDEO -->
+<div class="screen hidden" id="gameScreen">
+  <div id="instruction">Pritisni slovo</div>
+ 
+  <div id="stage">
+    <div class="gift-slot hidden" id="giftLeftSlot">
+      <img src="poklon.png" alt="Poklon" id="giftLeftImg" class="gift-img">
+    </div>
+    <div id="wordDisplay">
+      <div class="word-line" id="line1"></div>
+      <div class="word-line" id="line2"></div>
+    </div>
+  </div>
+ 
+  <div class="gift-slot hidden" id="giftBelow">
+    <img src="poklon.png" alt="Poklon" id="giftBelowImg" class="gift-img">
+  </div>
+ 
+  <div id="videoWrap" class="hidden">
+    <video id="videoPlayer" playsinline controls></video>
+  </div>
+ 
+  <div id="finalMessage">Pogledaj sanduče 🎁</div>
+</div>
+ 
 <script>
+  /* ---------- Pozadinske varnice ---------- */
+  (function makeSparkles() {
+    const colors = ['rgba(140,180,255,0.9)', 'rgba(255,180,220,0.85)', 'rgba(200,190,255,0.8)'];
+    const container = document.getElementById('sparkles');
+    const count = 34;
+    for (let i = 0; i < count; i++) {
+      const s = document.createElement('div');
+      s.className = 'sparkle';
+      const size = Math.random() * 3 + 1.5;
+      s.style.width = size + 'px';
+      s.style.height = size + 'px';
+      s.style.top = Math.random() * 100 + 'vh';
+      s.style.left = Math.random() * 100 + 'vw';
+      s.style.background = colors[Math.floor(Math.random() * colors.length)];
+      s.style.animationDelay = (Math.random() * 3.5) + 's';
+      s.style.animationDuration = (2.5 + Math.random() * 3) + 's';
+      container.appendChild(s);
+    }
+  })();
+ 
+  /* ---------- Ekran 1: unos imena ---------- */
+  const CORRECT_NAME = 'nadja';
+  const nameScreen = document.getElementById('nameScreen');
+  const cakeScreen = document.getElementById('cakeScreen');
+  const nameInput = document.getElementById('nameInput');
+  const nameSubmit = document.getElementById('nameSubmit');
+  const nameError = document.getElementById('nameError');
+ 
+  function trySubmitName() {
+    const val = nameInput.value.trim().toLowerCase();
+    if (val === CORRECT_NAME) {
+      nameError.classList.remove('show');
+      nameScreen.classList.add('hidden');
+      cakeScreen.classList.remove('hidden');
+    } else {
+      nameError.classList.add('show');
+      nameInput.focus();
+    }
+  }
+  nameSubmit.addEventListener('click', trySubmitName);
+  nameInput.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') trySubmitName();
+  });
+ 
+  /* ---------- Ekran 3: igra sa slovima ---------- */
   // Niz slova. "line" 1 = SREĆAN, "line" 2 = ROĐENDAN.
   // Ako neko slovo ne odgovara, samo promeni redosled/putanju slike ovde.
   const sequence = [
@@ -157,16 +367,24 @@
     { letter: 'A', img: 'a1.jpg',  line: 2 },
     { letter: 'N', img: 'n3.jpg',  line: 2 },
   ];
-
+ 
   const cakeBtn = document.getElementById('cakeBtn');
   const startText = document.getElementById('startText');
+  const gameScreen = document.getElementById('gameScreen');
   const instruction = document.getElementById('instruction');
   const line1 = document.getElementById('line1');
   const line2 = document.getElementById('line2');
   const finalMessage = document.getElementById('finalMessage');
-
+ 
+  const giftLeftSlot = document.getElementById('giftLeftSlot');
+  const giftLeftImg = document.getElementById('giftLeftImg');
+  const giftBelow = document.getElementById('giftBelow');
+  const giftBelowImg = document.getElementById('giftBelowImg');
+  const videoWrap = document.getElementById('videoWrap');
+  const videoPlayer = document.getElementById('videoPlayer');
+ 
   let index = 0;
-
+ 
   function showNextLetter() {
     const item = sequence[index];
     const img = document.createElement('img');
@@ -176,29 +394,89 @@
     img.addEventListener('click', onLetterClick);
     (item.line === 1 ? line1 : line2).appendChild(img);
   }
-
+ 
   function onLetterClick(e) {
     const img = e.currentTarget;
     img.classList.remove('active');
     img.removeEventListener('click', onLetterClick);
-
+ 
     index++;
-
+ 
     if (index < sequence.length) {
       showNextLetter();
     } else {
+      // Sva slova ispisana -> pojavljuje se prvi poklon levo od slova
       instruction.classList.remove('show');
-      setTimeout(() => finalMessage.classList.add('show'), 300);
+      setTimeout(showGift1, 400);
     }
   }
-
+ 
   cakeBtn.addEventListener('click', () => {
     cakeBtn.classList.add('disabled');
     startText.classList.add('fadeOut');
-    instruction.classList.add('show');
-    showNextLetter();
+    setTimeout(() => {
+      cakeScreen.classList.add('hidden');
+      gameScreen.classList.remove('hidden');
+      instruction.classList.add('show');
+      showNextLetter();
+    }, 500);
   });
+ 
+  /* ---------- Pokloni i video ---------- */
+  function showGift1() {
+    giftLeftImg.onclick = onGift1Click;
+    giftLeftSlot.classList.remove('hidden');
+  }
+ 
+  function onGift1Click() {
+    giftLeftSlot.classList.add('hidden');
+    playVideo('video1.mp4', onVideo1End);
+  }
+ 
+  function onVideo1End() {
+    videoWrap.classList.add('hidden');
+    videoPlayer.removeAttribute('src');
+    videoPlayer.load();
+    giftLeftImg.onclick = onGift2Click;
+    giftLeftSlot.classList.remove('hidden');
+  }
+ 
+  function onGift2Click() {
+    giftLeftSlot.classList.add('hidden');
+    playVideo('video2.mp4', onVideo2End);
+  }
+ 
+  function onVideo2End() {
+    videoWrap.classList.add('hidden');
+    videoPlayer.removeAttribute('src');
+    videoPlayer.load();
+    giftBelowImg.onclick = onGift3Click;
+    giftBelow.classList.remove('hidden');
+  }
+ 
+  function onGift3Click() {
+    giftBelow.classList.add('hidden');
+    setTimeout(() => finalMessage.classList.add('show'), 200);
+  }
+ 
+  function playVideo(src, onEnded) {
+    videoPlayer.src = src;
+    videoWrap.classList.remove('hidden');
+    videoPlayer.currentTime = 0;
+ 
+    const handler = function () {
+      videoPlayer.removeEventListener('ended', handler);
+      onEnded();
+    };
+    videoPlayer.addEventListener('ended', handler);
+ 
+    videoPlayer.play().catch(() => {
+      // Ako autoplay ne uspe (retko, jer je pokrenuto klikom), korisnik može ručno da pusti dugmetom "play"
+    });
+ 
+    videoWrap.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
 </script>
-
+ 
 </body>
 </html>
